@@ -74,12 +74,12 @@ export default function CoffeeCanvasBackground() {
       unitSin[i] = Math.sin(a);
     }
 
-    // Batched draw buckets — rich dark espresso & roast palette for clear contrast
+    // Batched draw buckets — balanced espresso & roast palette for clear contrast without overpowering text
     const BUCKETS = [
-      { style: "rgba(24, 14, 8, 0.42)", paths: [] as number[] },   // Far deep espresso
-      { style: "rgba(44, 25, 14, 0.56)", paths: [] as number[] },  // Mid-far dark roast
-      { style: "rgba(72, 41, 22, 0.68)", paths: [] as number[] },  // Mid rich mocha
-      { style: "rgba(108, 62, 32, 0.78)", paths: [] as number[] }, // Near warm roasted crema
+      { style: "rgba(48, 28, 16, 0.22)", paths: [] as number[] },   // Far deep espresso
+      { style: "rgba(74, 43, 24, 0.28)", paths: [] as number[] },   // Mid-far dark roast
+      { style: "rgba(104, 62, 34, 0.35)", paths: [] as number[] },  // Mid rich mocha
+      { style: "rgba(136, 82, 45, 0.42)", paths: [] as number[] },  // Near warm roasted crema
     ];
 
     const updateSize = () => {
@@ -181,7 +181,7 @@ export default function CoffeeCanvasBackground() {
       }
 
       ctx.strokeStyle = strokeStyle;
-      ctx.lineWidth = 1.45;
+      ctx.lineWidth = 1.15;
       ctx.stroke();
     };
 
@@ -226,7 +226,7 @@ export default function CoffeeCanvasBackground() {
         sinPitch,
         cosYaw,
         sinYaw,
-        "rgba(54, 30, 17, 0.34)"
+        "rgba(72, 42, 24, 0.19)"
       );
       drawRing3D(
         5.2,
@@ -239,7 +239,7 @@ export default function CoffeeCanvasBackground() {
         sinPitch,
         cosYaw,
         sinYaw,
-        "rgba(82, 46, 25, 0.30)"
+        "rgba(102, 59, 32, 0.16)"
       );
       drawRing3D(
         3.4,
@@ -252,7 +252,7 @@ export default function CoffeeCanvasBackground() {
         sinPitch,
         cosYaw,
         sinYaw,
-        "rgba(112, 66, 34, 0.26)"
+        "rgba(128, 76, 41, 0.14)"
       );
 
       // 2. Clear bucket arrays
@@ -313,15 +313,15 @@ export default function CoffeeCanvasBackground() {
             }
           }
 
-          const radius = Math.max(1.25, Math.min(3.8, 22.0 / rz));
+          const radius = Math.max(1.0, Math.min(2.7, 17.5 / rz));
           const bucketIdx =
             rz > 16 ? 0 : rz > 11 ? 1 : rz > 7 ? 2 : 3;
 
           BUCKETS[bucketIdx].paths.push(sx, sy, radius);
         }
       }
-      ctx.strokeStyle = "rgba(48, 27, 15, 0.18)";
-      ctx.lineWidth = 0.85;
+      ctx.strokeStyle = "rgba(68, 39, 22, 0.10)";
+      ctx.lineWidth = 0.75;
       ctx.stroke();
 
       // Batch render each bucket in a single GPU path call
@@ -360,11 +360,11 @@ export default function CoffeeCanvasBackground() {
         const sy = halfH - ry * scale;
         if (sx < -12 || sx > width + 12 || sy < -12 || sy > height + 12) continue;
 
-        const r = Math.max(1.2, Math.min(4.0, (dustRadius[i] * 10.5) / rz));
+        const r = Math.max(1.0, Math.min(2.6, (dustRadius[i] * 7.5) / rz));
         ctx.moveTo(sx + r, sy);
         ctx.arc(sx, sy, r, 0, Math.PI * 2);
       }
-      ctx.fillStyle = "rgba(52, 29, 16, 0.52)";
+      ctx.fillStyle = "rgba(82, 47, 26, 0.24)";
       ctx.fill();
     };
 
@@ -384,13 +384,13 @@ export default function CoffeeCanvasBackground() {
         ref={canvasRef}
         className="block h-full w-full pointer-events-none"
       />
-      {/* Subtle warm edge framing without washing out the central 3D field */}
+      {/* Soft center reading halo + gentle warm edge framing so foreground typography stays crisp */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(245, 239, 230, 0) 0%, rgba(245, 239, 230, 0.14) 72%, rgba(238, 228, 214, 0.36) 100%)",
+            "radial-gradient(ellipse 46% 36% at 50% 48%, rgba(245, 239, 230, 0.46) 0%, rgba(245, 239, 230, 0.18) 58%, rgba(245, 239, 230, 0) 100%), radial-gradient(circle at 50% 50%, rgba(245, 239, 230, 0) 68%, rgba(238, 228, 214, 0.24) 100%)",
         }}
       />
     </div>
