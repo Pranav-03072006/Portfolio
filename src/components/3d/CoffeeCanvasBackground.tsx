@@ -22,34 +22,34 @@ export default function CoffeeCanvasBackground() {
     // Smooth camera & pointer state (zero React re-renders)
     let scrollTarget = 0;
     let camX = 0;
-    let camY = 2.0;
-    let camZ = -11.5;
-    let pitch = 0.22;
+    let camY = 0.45;
+    let camZ = -10.0;
+    let pitch = 0.045;
     let yaw = 0;
     let pointerX = 0;
     let pointerY = 0;
 
-    // 3D Wave Lattice (30 x 18 = 540 structured 3D points — ordered far to near)
-    const COLS = 30;
-    const ROWS = 18;
+    // 3D Wave Lattice (66 x 40 = 2,640 dense structured 3D points — ordered far to near)
+    const COLS = 66;
+    const ROWS = 40;
     const WAVE_COUNT = COLS * ROWS;
     const baseX = new Float32Array(WAVE_COUNT);
     const baseZ = new Float32Array(WAVE_COUNT);
 
     let idx = 0;
     for (let r = 0; r < ROWS; r++) {
-      // Ordered from far (+Z) to near (-Z)
-      const z = 13.5 - (r / (ROWS - 1)) * 23.5;
+      // Ordered from far (+Z) to near (-Z), centered across the viewport
+      const z = 14.0 - (r / (ROWS - 1)) * 21.5;
       for (let c = 0; c < COLS; c++) {
-        const x = ((c / (COLS - 1)) - 0.5) * 30.0;
+        const x = ((c / (COLS - 1)) - 0.5) * 42.0;
         baseX[idx] = x;
         baseZ[idx] = z;
         idx++;
       }
     }
 
-    // Ambient 3D floating crema motes (42 motes)
-    const DUST_COUNT = 42;
+    // Ambient 3D floating espresso & crema motes (140 motes centered in view)
+    const DUST_COUNT = 140;
     const dustX = new Float32Array(DUST_COUNT);
     const dustY = new Float32Array(DUST_COUNT);
     const dustZ = new Float32Array(DUST_COUNT);
@@ -57,11 +57,11 @@ export default function CoffeeCanvasBackground() {
     const dustRadius = new Float32Array(DUST_COUNT);
 
     for (let i = 0; i < DUST_COUNT; i++) {
-      dustX[i] = (Math.random() - 0.5) * 22;
+      dustX[i] = (Math.random() - 0.5) * 26;
       dustY[i] = (Math.random() - 0.5) * 11;
-      dustZ[i] = (Math.random() - 0.5) * 18;
+      dustZ[i] = (Math.random() - 0.5) * 18 + 2.0;
       dustPhase[i] = Math.random() * Math.PI * 2;
-      dustRadius[i] = 1.4 + Math.random() * 2.2;
+      dustRadius[i] = 1.6 + Math.random() * 2.6;
     }
 
     // Pre-computed unit circle table for ultra-fast 3D projected architectural rings
@@ -74,12 +74,12 @@ export default function CoffeeCanvasBackground() {
       unitSin[i] = Math.sin(a);
     }
 
-    // Batched draw buckets to minimize Canvas 2D state switches (5 draw calls/frame total!)
+    // Batched draw buckets — rich dark espresso & roast palette for clear contrast
     const BUCKETS = [
-      { style: "rgba(38, 23, 14, 0.22)", paths: [] as number[] },   // Far deep espresso
-      { style: "rgba(92, 56, 33, 0.30)", paths: [] as number[] },   // Mid-far roast
-      { style: "rgba(132, 82, 48, 0.38)", paths: [] as number[] },  // Mid cognac
-      { style: "rgba(176, 116, 70, 0.46)", paths: [] as number[] }, // Near warm crema
+      { style: "rgba(24, 14, 8, 0.42)", paths: [] as number[] },   // Far deep espresso
+      { style: "rgba(44, 25, 14, 0.56)", paths: [] as number[] },  // Mid-far dark roast
+      { style: "rgba(72, 41, 22, 0.68)", paths: [] as number[] },  // Mid rich mocha
+      { style: "rgba(108, 62, 32, 0.78)", paths: [] as number[] }, // Near warm roasted crema
     ];
 
     const updateSize = () => {
@@ -181,7 +181,7 @@ export default function CoffeeCanvasBackground() {
       }
 
       ctx.strokeStyle = strokeStyle;
-      ctx.lineWidth = 1.1;
+      ctx.lineWidth = 1.45;
       ctx.stroke();
     };
 
@@ -192,14 +192,14 @@ export default function CoffeeCanvasBackground() {
       const t = (now - startTime) * 0.001;
 
       // Smoothly interpolate 3D camera zoom + idle breathing + subtle cursor sway
-      const breathZ = Math.sin(t * 0.45) * 0.25;
-      const breathY = Math.cos(t * 0.35) * 0.1;
+      const breathZ = Math.sin(t * 0.45) * 0.28;
+      const breathY = Math.cos(t * 0.35) * 0.14;
 
-      const targetZ = -11.5 + scrollTarget * 7.6 + breathZ;
-      const targetY = 2.15 - scrollTarget * 1.45 + breathY - pointerY * 0.22;
-      const targetX = Math.sin(scrollTarget * Math.PI) * 0.65 + pointerX * 0.38;
-      const targetPitch = 0.22 - scrollTarget * 0.12 + pointerY * 0.025;
-      const targetYaw = pointerX * 0.035;
+      const targetZ = -10.0 + scrollTarget * 7.2 + breathZ;
+      const targetY = 0.45 - scrollTarget * 0.35 + breathY - pointerY * 0.25;
+      const targetX = Math.sin(scrollTarget * Math.PI) * 0.55 + pointerX * 0.42;
+      const targetPitch = 0.045 - scrollTarget * 0.02 + pointerY * 0.025;
+      const targetYaw = pointerX * 0.038;
 
       camZ += (targetZ - camZ) * 0.055;
       camY += (targetY - camY) * 0.055;
@@ -214,32 +214,45 @@ export default function CoffeeCanvasBackground() {
 
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Subtle 3D Architectural Rings in deep space
+      // 1. Centered 3D Architectural Rings
       drawRing3D(
-        8.6,
-        1.08 + Math.sin(t * 0.18) * 0.06,
-        0.22,
-        t * 0.06,
-        0.7,
-        4.5,
+        7.6,
+        1.08 + Math.sin(t * 0.18) * 0.08,
+        0.24,
+        t * 0.07,
+        0.45,
+        2.4,
         cosPitch,
         sinPitch,
         cosYaw,
         sinYaw,
-        "rgba(158, 107, 67, 0.15)"
+        "rgba(54, 30, 17, 0.34)"
       );
       drawRing3D(
-        5.6,
+        5.2,
         0.92,
-        -0.28 + Math.cos(t * 0.16) * 0.07,
-        -t * 0.08,
-        0.1,
-        3.2,
+        -0.32 + Math.cos(t * 0.16) * 0.09,
+        -t * 0.09,
+        0.35,
+        1.8,
         cosPitch,
         sinPitch,
         cosYaw,
         sinYaw,
-        "rgba(124, 77, 43, 0.13)"
+        "rgba(82, 46, 25, 0.30)"
+      );
+      drawRing3D(
+        3.4,
+        1.22 + Math.cos(t * 0.22) * 0.06,
+        0.42,
+        t * 0.11,
+        0.4,
+        1.2,
+        cosPitch,
+        sinPitch,
+        cosYaw,
+        sinYaw,
+        "rgba(112, 66, 34, 0.26)"
       );
 
       // 2. Clear bucket arrays
@@ -247,44 +260,69 @@ export default function CoffeeCanvasBackground() {
         BUCKETS[b].paths.length = 0;
       }
 
-      // 3. Project 3D Harmonic Coffee-Crema Wave
+      // 3. Project Dense, Centered 3D Harmonic Coffee-Crema Wave + Subtle Contours
       const tA = t * 0.78;
       const tB = t * 0.62;
       const tC = t * 0.45;
 
-      for (let i = 0; i < WAVE_COUNT; i++) {
-        const gx = baseX[i];
-        const gz = baseZ[i];
+      ctx.beginPath();
+      for (let r = 0; r < ROWS; r++) {
+        const drawContour = r % 4 === 0;
+        let contourStarted = false;
 
-        const wy =
-          Math.sin(gx * 0.24 + tA) * 1.15 +
-          Math.cos(gz * 0.29 + tB) * 0.92 +
-          Math.sin((gx - gz) * 0.14 - tC) * 0.55 -
-          2.35 -
-          camY;
+        for (let c = 0; c < COLS; c++) {
+          const i = r * COLS + c;
+          const gx = baseX[i];
+          const gz = baseZ[i];
 
-        const wx = gx - camX;
-        const wz = gz - camZ;
+          const wy =
+            Math.sin(gx * 0.28 + tA) * 1.25 +
+            Math.cos(gz * 0.32 + tB) * 1.0 +
+            Math.sin((gx - gz) * 0.16 - tC) * 0.65 -
+            0.1 -
+            camY;
 
-        const rx = wx * cosYaw - wz * sinYaw;
-        const rz1 = wx * sinYaw + wz * cosYaw;
-        const ry = wy * cosPitch - rz1 * sinPitch;
-        const rz = wy * sinPitch + rz1 * cosPitch;
+          const wx = gx - camX;
+          const wz = gz - camZ;
 
-        if (rz <= 1.2 || rz > 28) continue;
+          const rx = wx * cosYaw - wz * sinYaw;
+          const rz1 = wx * sinYaw + wz * cosYaw;
+          const ry = wy * cosPitch - rz1 * sinPitch;
+          const rz = wy * sinPitch + rz1 * cosPitch;
 
-        const scale = fov / rz;
-        const sx = halfW + rx * scale;
-        const sy = halfH - ry * scale;
+          if (rz <= 1.2 || rz > 28) {
+            contourStarted = false;
+            continue;
+          }
 
-        if (sx < -12 || sx > width + 12 || sy < -12 || sy > height + 12) continue;
+          const scale = fov / rz;
+          const sx = halfW + rx * scale;
+          const sy = halfH - ry * scale;
 
-        const r = Math.max(0.95, Math.min(3.3, 18.5 / rz));
-        const bucketIdx =
-          rz > 17 ? 0 : rz > 12 ? 1 : rz > 7.5 ? 2 : 3;
+          if (sx < -24 || sx > width + 24 || sy < -24 || sy > height + 24) {
+            contourStarted = false;
+            continue;
+          }
 
-        BUCKETS[bucketIdx].paths.push(sx, sy, r);
+          if (drawContour) {
+            if (!contourStarted) {
+              ctx.moveTo(sx, sy);
+              contourStarted = true;
+            } else {
+              ctx.lineTo(sx, sy);
+            }
+          }
+
+          const radius = Math.max(1.25, Math.min(3.8, 22.0 / rz));
+          const bucketIdx =
+            rz > 16 ? 0 : rz > 11 ? 1 : rz > 7 ? 2 : 3;
+
+          BUCKETS[bucketIdx].paths.push(sx, sy, radius);
+        }
       }
+      ctx.strokeStyle = "rgba(48, 27, 15, 0.18)";
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
 
       // Batch render each bucket in a single GPU path call
       for (let b = 0; b < BUCKETS.length; b++) {
@@ -302,13 +340,13 @@ export default function CoffeeCanvasBackground() {
         ctx.fill();
       }
 
-      // 4. Ambient Floating 3D Crema Dust
+      // 4. Ambient Floating 3D Espresso & Crema Dust
       ctx.beginPath();
       for (let i = 0; i < DUST_COUNT; i++) {
         const ph = dustPhase[i];
-        const wx = dustX[i] + Math.cos(t * 0.32 + ph) * 0.55 - camX;
-        const wy = dustY[i] + Math.sin(t * 0.42 + ph) * 0.7 - camY;
-        const wz = dustZ[i] + Math.sin(t * 0.25 + ph * 0.8) * 0.45 - camZ;
+        const wx = dustX[i] + Math.cos(t * 0.32 + ph) * 0.65 - camX;
+        const wy = dustY[i] + Math.sin(t * 0.42 + ph) * 0.8 - camY;
+        const wz = dustZ[i] + Math.sin(t * 0.25 + ph * 0.8) * 0.5 - camZ;
 
         const rx = wx * cosYaw - wz * sinYaw;
         const rz1 = wx * sinYaw + wz * cosYaw;
@@ -320,13 +358,13 @@ export default function CoffeeCanvasBackground() {
         const scale = fov / rz;
         const sx = halfW + rx * scale;
         const sy = halfH - ry * scale;
-        if (sx < -10 || sx > width + 10 || sy < -10 || sy > height + 10) continue;
+        if (sx < -12 || sx > width + 12 || sy < -12 || sy > height + 12) continue;
 
-        const r = Math.max(1.0, Math.min(3.6, (dustRadius[i] * 9) / rz));
+        const r = Math.max(1.2, Math.min(4.0, (dustRadius[i] * 10.5) / rz));
         ctx.moveTo(sx + r, sy);
         ctx.arc(sx, sy, r, 0, Math.PI * 2);
       }
-      ctx.fillStyle = "rgba(165, 108, 65, 0.26)";
+      ctx.fillStyle = "rgba(52, 29, 16, 0.52)";
       ctx.fill();
     };
 
@@ -346,13 +384,13 @@ export default function CoffeeCanvasBackground() {
         ref={canvasRef}
         className="block h-full w-full pointer-events-none"
       />
-      {/* Subtle warm radial vignette */}
+      {/* Subtle warm edge framing without washing out the central 3D field */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 50% 35%, rgba(245, 239, 230, 0.05) 0%, rgba(245, 239, 230, 0.52) 80%, rgba(238, 228, 214, 0.82) 100%)",
+            "radial-gradient(circle at 50% 50%, rgba(245, 239, 230, 0) 0%, rgba(245, 239, 230, 0.14) 72%, rgba(238, 228, 214, 0.36) 100%)",
         }}
       />
     </div>
