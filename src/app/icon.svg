@@ -1,0 +1,5 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="14" y="14" width="228" height="228" rx="44" fill="#1C120C" stroke="#B57B4C" stroke-width="12"/>
+  <rect x="28" y="28" width="200" height="200" rx="32" stroke="#3D291D" stroke-width="3"/>
+  <text x="128" y="134" dominant-baseline="central" text-anchor="middle" font-family="Consolas, 'JetBrains Mono', monospace" font-weight="800" font-size="84" fill="#FAF4EC" letter-spacing="-4">&lt;PS/&gt;</text>
+</svg>

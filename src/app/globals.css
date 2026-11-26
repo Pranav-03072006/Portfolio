@@ -1,0 +1,110 @@
+@import "tailwindcss" source("..");
+
+:root {
+  --font-jakarta: "Plus Jakarta Sans";
+  --font-playfair: "Playfair Display";
+  --font-jetbrains: "JetBrains Mono";
+  --bg-linen: #f5efe6;
+  --bg-card: rgba(253, 250, 245, 0.93);
+  --ink-espresso: #1a110b;
+  --ink-mocha: #5a4536;
+  --ink-taupe: #876d5a;
+  --accent-roast: #7c4d2b;
+  --accent-crema: #b57b4c;
+  --border-sand: #dccdbe;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-playfair), Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-linen);
+  color: var(--ink-espresso);
+}
+
+body {
+  background-color: var(--bg-linen);
+  color: var(--ink-espresso);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #2b1b12;
+  color: #faf4ec;
+}
+
+/* Custom Espresso & Beige Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #efe6da;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a58972;
+  border-radius: 9999px;
+  border: 2px solid #efe6da;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6f482d;
+}
+
+/* Crisp architectural parchment surface — zero GPU backdrop-blur overdraw */
+.coffee-glass {
+  background: rgba(253, 250, 246, 0.94);
+  border: 1px solid rgba(212, 194, 176, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.84),
+    0 10px 28px -14px rgba(34, 21, 13, 0.08);
+}
+
+.espresso-surface {
+  background: linear-gradient(145deg, #21150e 0%, #160e09 100%);
+  border: 1px solid rgba(181, 123, 76, 0.28);
+  box-shadow: 0 22px 48px -18px rgba(24, 14, 8, 0.36);
+}
+
+/* Hardware-Accelerated Native Compositor Animations (Zero JS Main-Thread Lag) */
+.reveal-anim {
+  opacity: 0;
+  transform: translate3d(var(--rx, 0px), var(--ry, 18px), 0) scale(var(--rs, 0.94));
+  transition-property: opacity, transform;
+  transition-duration: var(--rdur, 560ms);
+  transition-delay: var(--rdelay, 0ms);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-anim[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-anim {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
