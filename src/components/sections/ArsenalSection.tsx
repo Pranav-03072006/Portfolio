@@ -18,7 +18,7 @@ const TERMINAL_TABS = [
       `name        : "${profileData.name}"`,
       `degree      : "B.Tech CSE @ Medi-Caps University (2024 - 2028)"`,
       `location    : "Indore, Madhya Pradesh, India"`,
-      `internships : 3 completed (Java/J2EE, MERN, Full-Stack)`,
+      `internships : 4 completed + Python/Django Training`,
       `status      : "Available for Software Engineering Opportunities"`,
     ],
   },
@@ -38,7 +38,7 @@ const TERMINAL_TABS = [
     cmd: "leetcode --verify",
     lines: [
       `handle      : "@pranavssharma"`,
-      `solved      : "300+ Algorithmic Challenges"`,
+      `solved      : "300+ Questions on LeetCode & CodeChef"`,
       `hackathons  : ["SIH 2026 Finalist", "BGI Hackathon 2026 Grand Finalist"]`,
       `merit_rank  : "AIR 3651 — IMUCET 2024"`,
       `url         : "https://leetcode.com/u/pranavssharma/"`,

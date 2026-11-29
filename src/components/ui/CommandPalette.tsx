@@ -89,7 +89,7 @@ export default function CommandPalette() {
       {
         id: "nav-experience",
         group: "Navigate",
-        label: "Jump to Work Experience (3 Internships)",
+        label: "Jump to Work Experience (4 Internships & Training)",
         hint: "#experience",
         icon: <Briefcase className="h-4 w-4 text-[#8B5732]" />,
         action: () => navigateToSection("#experience"),
@@ -141,7 +141,7 @@ export default function CommandPalette() {
       {
         id: "open-leetcode",
         group: "Profile & Contact",
-        label: "LeetCode Profile (300+ Solved)",
+        label: "LeetCode & CodeChef (300+ Questions Solved)",
         hint: "@pranavssharma ↗",
         icon: <ArrowUpRight className="h-4 w-4 text-[#7C4D2B]" />,
         action: () => {

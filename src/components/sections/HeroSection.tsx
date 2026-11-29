@@ -88,7 +88,7 @@ export default function HeroSection() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LeetCode Profile"
-              title="LeetCode (300+ Solved)"
+              title="LeetCode & CodeChef (300+ Solved)"
               className="hidden sm:flex h-9 w-9 items-center justify-center rounded-lg border border-[#D4C3B2] bg-[#FDFAF6]/90 text-[#2B1B12] transition-all hover:border-[#7C4D2B] hover:bg-[#EFE5D8]"
             >
               <LeetCodeIcon className="h-4 w-4" />
@@ -128,7 +128,7 @@ export default function HeroSection() {
                 300+ Solved
               </div>
               <p className="mt-1 text-xs leading-relaxed text-[#5A4536]">
-                Algorithmic challenges on LeetCode + SIH &apos;26 &amp; BGI &apos;26 Finalist.
+                300+ questions on LeetCode &amp; CodeChef + SIH &apos;26 &amp; BGI &apos;26 Finalist.
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 <span className="rounded-md bg-[#EFE5D8] px-2 py-0.5 font-mono text-[10px] font-medium text-[#4D382A]">
@@ -157,10 +157,10 @@ export default function HeroSection() {
                 <CheckCircle2 className="h-3.5 w-3.5 text-[#2E7D5B]" />
               </div>
               <div className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#1A110B]">
-                3 Internships
+                4 Internships
               </div>
               <p className="mt-1 text-xs leading-relaxed text-[#5A4536]">
-                Java/Spring, MERN &amp; MEAN production delivery driving +40% user adoption.
+                Java/Spring, MERN, MEAN &amp; Python/Django delivery driving +40% user adoption.
               </p>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 <span className="rounded-md bg-[#EFE5D8] px-2 py-0.5 font-mono text-[10px] font-medium text-[#4D382A]">

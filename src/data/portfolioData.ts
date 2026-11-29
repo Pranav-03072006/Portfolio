@@ -21,6 +21,8 @@ export interface JourneyItem {
   impactMetric: string;
   bullets: string[];
   skills: string[];
+  certificateUrl?: string;
+  certificateTitle?: string;
 }
 
 export interface SkillGroup {
@@ -38,6 +40,8 @@ export interface AchievementItem {
   organization: string;
   description: string;
   link?: string;
+  certificateUrl?: string;
+  certificateTitle?: string;
 }
 
 export interface CertificationItem {
@@ -72,8 +76,8 @@ export const profileData = {
   leetcode: "https://leetcode.com/u/pranavssharma/",
   resumeUrl: "/resume.pdf",
   heroMetrics: [
-    { value: "300+", label: "LeetCode Challenges", href: "https://leetcode.com/u/pranavssharma/" },
-    { value: "3", label: "SWE Internships", href: "#experience" },
+    { value: "300+", label: "LeetCode & CodeChef", href: "https://leetcode.com/u/pranavssharma/" },
+    { value: "4", label: "SWE Internships", href: "#experience" },
     { value: "5", label: "Live Cloud Apps", href: "#projects" },
     { value: "2x", label: "Hackathon Finalist", href: "#credentials" },
   ],
@@ -172,6 +176,21 @@ export const projectsData: ProjectItem[] = [
 
 export const journeyData: JourneyItem[] = [
   {
+    id: "evepaper-2026",
+    role: "Web Development Intern",
+    company: "Evepaper",
+    location: "Remote",
+    period: "June 2026 – Sep 2026",
+    impactMetric: "4.5/5 Rating",
+    bullets: [
+      "Completed a 3-month Web Development Internship, building responsive front-end interfaces and full-stack web features for production workflows.",
+      "Earned a 4.5/5 performance rating for technical competence, reliability, and timely delivery across development milestones.",
+    ],
+    skills: ["Web Development", "React.js", "JavaScript", "HTML5 / CSS3", "REST APIs", "Git"],
+    certificateUrl: "/certificates/evepaper-internship.pdf",
+    certificateTitle: "Evepaper — Web Development Internship Certificate",
+  },
+  {
     id: "anjaneyax-2026",
     role: "Web Developer Intern",
     company: "ANJANEYAX Consulting Services",
@@ -183,6 +202,8 @@ export const journeyData: JourneyItem[] = [
       "Debugged critical production and deployment issues and delivered client requirements on schedule, contributing directly to a 30% increase in customer reach.",
     ],
     skills: ["MERN Stack", "MEAN Stack", "React.js", "Node.js", "REST APIs", "Debugging"],
+    certificateUrl: "/certificates/anjaneyax-internship.pdf",
+    certificateTitle: "AnjaneyaX Consulting Services — Internship Completion Certificate",
   },
   {
     id: "technosoft-mern-2026",
@@ -196,6 +217,23 @@ export const journeyData: JourneyItem[] = [
       "Implemented interactive front-end features using modern JavaScript, semantic HTML5, and CSS3, collaborating in agile sprints to hit every delivery milestone.",
     ],
     skills: ["MongoDB", "Express.js", "React.js", "Angular.js", "Node.js", "JavaScript"],
+    certificateUrl: "/certificates/technosoft-mern-internship.jpg",
+    certificateTitle: "TechnoSoft Informatics — MERN Stack Internship Certificate",
+  },
+  {
+    id: "technosoft-python-2026",
+    role: "Industrial Training — Python & Django",
+    company: "Techno Soft Informatics",
+    location: "Indore, MP",
+    period: "Jan 2026 – Feb 2026",
+    impactMetric: "7-Week Training",
+    bullets: [
+      "Completed seven weeks of intensive industrial training developing web-based projects using Python and the Django framework.",
+      "Applied MVT (Model-View-Template) architecture, project development tools, and Agile methodologies to deliver structured backend applications.",
+    ],
+    skills: ["Python", "Django", "MVT Architecture", "Agile", "Web Applications"],
+    certificateUrl: "/certificates/technosoft-python-training.jpg",
+    certificateTitle: "TechnoSoft Informatics — Python & Django Industrial Training Certificate",
   },
   {
     id: "technosoft-java-2025",
@@ -209,6 +247,8 @@ export const journeyData: JourneyItem[] = [
       "Developed transactional RESTful Web Services in Java and SQL to digitize employee management workflows with reliable relational data persistence.",
     ],
     skills: ["Java / J2EE", "Spring MVC", "Hibernate ORM", "SQL", "RESTful Services", "SOA"],
+    certificateUrl: "/certificates/technosoft-java-internship.jpg",
+    certificateTitle: "TechnoSoft Informatics — Java / J2EE Internship Certificate",
   },
 ];
 
@@ -287,7 +327,7 @@ export const skillGroups: SkillGroup[] = [
     id: "fundamentals",
     code: "05 // CORE ENGINEERING",
     domain: "Algorithms & Engineering Rigor",
-    summary: "300+ algorithmic solutions applied to scalable, maintainable production systems.",
+    summary: "300+ algorithmic solutions across LeetCode & CodeChef applied to scalable, maintainable production systems.",
     skills: [
       "Data Structures & Algorithms",
       "Object-Oriented Programming",
@@ -305,6 +345,8 @@ export const achievementsData: AchievementItem[] = [
     organization: "Government of India Innovation Initiative",
     description:
       "Selected as a National Finalist competing on high-scale real-world engineering problem statements under rapid 36-hour execution constraints.",
+    certificateUrl: "/certificates/sih-2026-certificate.pdf",
+    certificateTitle: "Smart India Hackathon (SIH) 2026 — Certificate of Participation",
   },
   {
     id: "bgi-2026",
@@ -313,14 +355,16 @@ export const achievementsData: AchievementItem[] = [
     organization: "Bansal Group of Institutions",
     description:
       "Earned Grand Finalist distinction for full-stack architecture, technical execution, and live product demonstration.",
+    certificateUrl: "/certificates/bgi-2026-certificate.pdf",
+    certificateTitle: "BGI Hackathon 2026 — Certificate of Participation",
   },
   {
     id: "leetcode-300",
-    title: "300+ Algorithmic Challenges Solved",
-    badge: "LeetCode @pranavssharma",
+    title: "300+ Questions on LeetCode & CodeChef",
+    badge: "LeetCode & CodeChef",
     organization: "Competitive Problem Solving",
     description:
-      "Demonstrated strong algorithmic rigor across Dynamic Programming, Trees, Graphs, Sliding Window, and System Data Structures.",
+      "Solved 300+ algorithmic questions across LeetCode and CodeChef, demonstrating strong rigor across Dynamic Programming, Trees, Graphs, Sliding Window, and System Data Structures.",
     link: "https://leetcode.com/u/pranavssharma/",
   },
   {
