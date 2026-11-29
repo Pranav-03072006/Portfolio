@@ -376,6 +376,8 @@ export const achievementsData: AchievementItem[] = [
     organization: "Indian Maritime University Common Entrance Test",
     description:
       "Secured top national merit standing in mathematics, physics, and analytical aptitude among tens of thousands of candidates nationwide.",
+    certificateUrl: "/certificates/imucet-2024-rank-certificate.pdf",
+    certificateTitle: "IMUCET 2024 — Provisional Rank Certificate (AIR 3651)",
   },
 ];
 
