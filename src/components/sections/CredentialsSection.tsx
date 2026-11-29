@@ -120,7 +120,16 @@ export default function CredentialsSection() {
           {/* Certifications Grid */}
           <div className="lg:col-span-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {certificationsData.map((cert, idx) => (
-              <CameraZoomIn key={cert.id} delay={idx * 0.07}>
+              <CameraZoomIn
+                key={cert.id}
+                delay={idx * 0.07}
+                className={
+                  certificationsData.length % 2 === 1 &&
+                  idx === certificationsData.length - 1
+                    ? "sm:col-span-2"
+                    : ""
+                }
+              >
                 <div className="flex h-full flex-col justify-between rounded-2xl coffee-glass p-5 transition-all hover:border-[#8B5732]">
                   <div>
                     <div className="flex items-center justify-between gap-2">

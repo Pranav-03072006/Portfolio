@@ -407,6 +407,14 @@ export const certificationsData: CertificationItem[] = [
     certificateTitle: "Salesforce Developer Catalyst — Gold Certificate",
   },
   {
+    id: "cisco-ccna",
+    issuer: "Cisco Networking Academy",
+    title: "CCNA - Cisco Certified Networking Associate",
+    tag: "NETWORKING & SECURITY",
+    certificateUrl: "/certificates/cisco-ccna-certificate.pdf",
+    certificateTitle: "Cisco Networking Academy — CCNA: Introduction to Networks Certificate",
+  },
+  {
     id: "technosoft-fullstack",
     issuer: "Techno Soft Informatics",
     title: "Java EE, Spring, J2SE, Python, Django, AI/ML, DSA & MERN Stack",
