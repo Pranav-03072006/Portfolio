@@ -49,6 +49,8 @@ export interface CertificationItem {
   issuer: string;
   title: string;
   tag: string;
+  certificateUrl?: string;
+  certificateTitle?: string;
 }
 
 export const profileData = {
@@ -383,18 +385,24 @@ export const certificationsData: CertificationItem[] = [
     issuer: "Microsoft",
     title: "Microsoft AI and ML Engineering Professional Certificate",
     tag: "AI & ML ENGINEERING",
+    certificateUrl: "/certificates/microsoft-aiml-certificate.pdf",
+    certificateTitle: "Microsoft AI & ML Engineering Professional Certificate",
   },
   {
     id: "oracle-oci",
     issuer: "Oracle",
     title: "Oracle Cloud Infrastructure Certified AI Foundations Associate",
     tag: "CLOUD & AI",
+    certificateUrl: "/certificates/oracle-oci-ai-foundations.pdf",
+    certificateTitle: "Oracle Cloud Infrastructure Certified AI Foundations Associate",
   },
   {
     id: "salesforce-catalyst",
     issuer: "Salesforce",
     title: "Salesforce Developer Catalyst",
     tag: "ENTERPRISE CLOUD",
+    certificateUrl: "/certificates/salesforce-developer-catalyst.pdf",
+    certificateTitle: "Salesforce Developer Catalyst — Gold Certificate",
   },
   {
     id: "technosoft-fullstack",
